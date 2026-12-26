@@ -55,7 +55,7 @@ export function Hero({ profile, onCopyEmail, copied, ready = true }: HeroProps) 
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (prefersReduced) return
+    if (prefersReduced || window.innerWidth < 1024) return
 
     let raf = 0
     const update = () => {
