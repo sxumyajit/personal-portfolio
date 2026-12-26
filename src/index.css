@@ -1,0 +1,527 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #111010;
+    color: #f5f2f0;
+    font-family: var(--font-sans);
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background-color: #111010;
+    overflow-x: hidden;
+  }
+
+  *:focus-visible {
+    outline: 2px solid rgba(224, 106, 80, 0.85);
+    outline-offset: 2px;
+  }
+}
+
+/* Carbon charcoal canvas with editorial crimson-vermilion corner lighting */
+.ambient-bg {
+  background:
+    radial-gradient(52% 48% at 78% 12%, rgba(168, 42, 30, 0.42), transparent 68%),
+    radial-gradient(42% 38% at 6% 4%, rgba(145, 32, 26, 0.24), transparent 70%),
+    radial-gradient(45% 40% at 92% 72%, rgba(140, 32, 24, 0.2), transparent 72%),
+    radial-gradient(40% 35% at 15% 82%, rgba(120, 26, 20, 0.16), transparent 74%),
+    #111010;
+}
+
+/* Subtle dot grid backdrop */
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Custom slim scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111010;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #362524;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7f2922;
+}
+
+/* Pure GPU-composited scroll reveals (transform + opacity only — zero blur lag) */
+.reveal {
+  opacity: 0;
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-up,
+.reveal-blur {
+  transform: translate3d(0, 20px, 0);
+}
+
+.reveal-left {
+  transform: translate3d(-22px, 0, 0);
+}
+
+.reveal-right {
+  transform: translate3d(22px, 0, 0);
+}
+
+.reveal-scale {
+  transform: translate3d(0, 14px, 0) scale(0.96);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Warm dark charcoal cards with subtle ember-crimson inner glow (matching reference palette) */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 88% 8%, rgba(166, 44, 34, 0.2), transparent 60%),
+    linear-gradient(180deg, #1b1717 0%, #151212 100%);
+  border-color: rgba(255, 255, 255, 0.085);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 12px 26px -18px rgba(0, 0, 0, 0.9);
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease;
+}
+
+.spotlight-card:hover {
+  transform: translate3d(0, -4px, 0);
+  border-color: rgba(224, 106, 80, 0.38);
+}
+
+/* Dual-tone ember crimson + warm white cursor spotlight */
+.spotlight-glow {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.32s ease;
+  background:
+    radial-gradient(
+      210px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(245, 242, 240, 0.085),
+      transparent 60%
+    ),
+    radial-gradient(
+      400px circle at var(--mx, 50%) var(--my, 50%),
+      var(--spotlight, rgba(185, 49, 38, 0.28)),
+      transparent 68%
+    );
+  z-index: 0;
+}
+
+.spotlight-card:hover .spotlight-glow {
+  opacity: 1;
+}
+
+/* Diagonal champagne silk sheen sweep on hover */
+.card-sheen {
+  position: absolute;
+  inset: -40% -60%;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(241, 245, 249, 0.08) 49%,
+    rgba(226, 232, 240, 0.04) 54%,
+    transparent 64%
+  );
+  transform: translate3d(-45%, 0, 0);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  transition:
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease;
+}
+
+.spotlight-card:hover .card-sheen {
+  transform: translate3d(45%, 0, 0);
+  opacity: 1;
+}
+
+/* Delicate editorial corner etch ticks */
+.card-corner {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: rgba(226, 232, 240, 0.55);
+  opacity: 0;
+  transition:
+    opacity 0.26s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.card-corner-tl {
+  top: 7px;
+  left: 7px;
+  border-top: 1px solid;
+  border-left: 1px solid;
+  transform: translate3d(-4px, -4px, 0);
+}
+.card-corner-tr {
+  top: 7px;
+  right: 7px;
+  border-top: 1px solid;
+  border-right: 1px solid;
+  transform: translate3d(4px, -4px, 0);
+}
+.card-corner-bl {
+  bottom: 7px;
+  left: 7px;
+  border-bottom: 1px solid;
+  border-left: 1px solid;
+  transform: translate3d(-4px, 4px, 0);
+}
+.card-corner-br {
+  bottom: 7px;
+  right: 7px;
+  border-bottom: 1px solid;
+  border-right: 1px solid;
+  transform: translate3d(4px, 4px, 0);
+}
+
+.spotlight-card:hover .card-corner {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Staggered card deck deal entrance on filter switch */
+@keyframes cardDealIn {
+  from {
+    opacity: 0;
+    transform: perspective(1000px) translate3d(0, 32px, 0) scale(0.94) rotateX(6deg);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1000px) translate3d(0, 0, 0) scale(1) rotateX(0deg);
+  }
+}
+
+.card-deal-in {
+  animation: cardDealIn 0.62s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Signature lightweight GPU-composited card entrance animations (no 3D texture stalls) */
+.card-reveal {
+  opacity: 0;
+  transition:
+    opacity 0.62s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.68s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: center bottom;
+}
+
+.card-reveal-rise {
+  transform: translate3d(0, 32px, 0) scale(0.95);
+}
+
+.card-reveal-tilt-left {
+  transform: translate3d(-28px, 18px, 0) scale(0.955);
+}
+
+.card-reveal-tilt-right {
+  transform: translate3d(28px, 18px, 0) scale(0.955);
+}
+
+.card-reveal-slide-right {
+  transform: translate3d(34px, 12px, 0) scale(0.965);
+}
+
+.card-reveal-pop {
+  transform: translate3d(0, 22px, 0) scale(0.91);
+}
+
+.card-reveal.is-shown {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* One-time subtle white glint sweep when a card finishes landing */
+.card-reveal.is-shown .card-sheen {
+  animation: cardLandGlint 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.18s 1;
+}
+
+@keyframes cardLandGlint {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 0, 0);
+  }
+  35% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-reveal,
+  .card-reveal-rise,
+  .card-reveal-tilt-left,
+  .card-reveal-tilt-right,
+  .card-reveal-slide-right,
+  .card-reveal-pop {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .card-reveal.is-shown .card-sheen,
+  .card-deal-in {
+    animation: none;
+  }
+}
+
+/* Left animated accent edge on experience cards */
+.exp-edge {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, #c83c2e, #f5f2f0, transparent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.spotlight-card:hover .exp-edge {
+  transform: scaleY(1);
+}
+
+/* Seamless horizontal tech marquee */
+@keyframes marqueeScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  animation: marqueeScroll 32s linear infinite;
+  will-change: transform;
+}
+
+/* Subtle section watermark numbers */
+.section-watermark {
+  pointer-events: none;
+  user-select: none;
+  position: absolute;
+  top: -1.5rem;
+  right: 0;
+  font-family: var(--font-mono);
+  font-size: clamp(5rem, 11vw, 9.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(226, 232, 240, 0.085);
+}
+
+/* Hide default OS pointer cleanly when custom beige crosshair is active */
+@media (pointer: fine) and (min-width: 768px) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+  html.has-custom-cursor input,
+  html.has-custom-cursor textarea {
+    cursor: text !important;
+  }
+}
+
+/* Lightweight subtle border highlight (replaces heavy 60fps @property conic-gradient repaints) */
+.beam-border {
+  position: relative;
+  border-color: rgba(226, 232, 240, 0.2);
+}
+
+.beam-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid rgba(226, 232, 240, 0.22);
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.35;
+  transition: opacity 0.35s ease;
+}
+
+.beam-border:hover::before {
+  opacity: 0.85;
+}
+
+/* Smooth column-level GitHub heatmap wave (53 columns instead of 365 buttons!) */
+@keyframes weekWaveIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.heatmap-week-wave {
+  animation: weekWaveIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Subtle modal entrance */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.modal-backdrop {
+  animation: modalFadeIn 0.2s ease-out forwards;
+}
+
+.modal-panel {
+  animation: modalSlideIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Opening intro animations: Kinetic Decode + Split Shutter Reveal */
+@keyframes introRingSpin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes introScanline {
+  0% {
+    transform: translate3d(-120%, 0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(900%, 0, 0);
+    opacity: 0;
+  }
+}
+
+.intro-ring-spin {
+  animation: introRingSpin 28s linear infinite;
+}
+
+.intro-scanline {
+  animation: introScanline 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.intro-shutter-top {
+  clip-path: inset(0 0 50% 0);
+  transform: translate3d(0, 0%, 0);
+  transition: transform 0.72s cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+}
+
+.intro-shutter-top-open {
+  transform: translate3d(0, -54%, 0);
+}
+
+.intro-shutter-bottom {
+  clip-path: inset(50% 0 0 0);
+  transform: translate3d(0, 0%, 0);
+  transition: transform 0.72s cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+}
+
+.intro-shutter-bottom-open {
+  transform: translate3d(0, 54%, 0);
+}
+
+.app-entrance {
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.55s ease-out;
+}
+
+.app-entrance-hidden {
+  transform: scale(1.025);
+  opacity: 0.45;
+}
+
+.app-entrance-ready {
+  transform: scale(1);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-up,
+  .reveal-blur,
+  .reveal-left,
+  .reveal-right,
+  .reveal-scale {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .marquee-track,
+  .intro-ring-spin,
+  .intro-scanline,
+  .beam-border::before,
+  .heatmap-week-wave {
+    animation: none;
+  }
+  .spotlight-glow {
+    display: none;
+  }
+  .intro-shutter-top,
+  .intro-shutter-bottom,
+  .app-entrance {
+    transition: none;
+    transform: none;
+  }
+  .animate-ping,
+  .animate-pulse {
+    animation: none;
+  }
+}
