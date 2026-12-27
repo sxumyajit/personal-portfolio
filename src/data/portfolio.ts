@@ -26,7 +26,7 @@ export const portfolio: PortfolioConfig = {
     currentFocus: 'Python · Data Structures · AI / ML foundations',
     metrics: [
       { label: 'Primary Focus', value: 'AI / ML' },
-      { label: 'Languages', value: 'Python · C · C++ · Java' },
+      { label: 'Languages', value: 'Python · C' },
       { label: 'Learning Style', value: 'Build & experiment' },
       { label: 'GitHub', value: 'sxumyajit' },
     ],
